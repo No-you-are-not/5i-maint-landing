@@ -40,19 +40,7 @@ export default function SocialProof() {
           </h2>
         </div>
 
-        {/* PLACEHOLDER: Company logos */}
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-8 opacity-40">
-          {["Partner A", "Partner B", "Partner C", "Partner D"].map((name) => (
-            <div
-              key={name}
-              className="flex h-12 w-32 items-center justify-center rounded-lg border border-light-border bg-light-bg text-xs font-medium text-dark/40"
-            >
-              {name} Logo
-            </div>
-          ))}
-        </div>
-
-        {/* PLACEHOLDER: Testimonial cards */}
+        {/* Testimonial cards */}
         <div className="mt-16 grid gap-8 sm:grid-cols-3">
           {testimonials.map((t, i) => (
             <div
