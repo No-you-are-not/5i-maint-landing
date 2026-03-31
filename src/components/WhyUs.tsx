@@ -70,7 +70,7 @@ export default function WhyUs() {
             Built for real teams
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-dark sm:text-4xl">
-            Why teams choose 5th Industry
+            Why teams choose Maintenance
           </h2>
           <p className="mt-4 text-lg text-dark/60">
             More than just a task tracker. A complete toolkit designed for how

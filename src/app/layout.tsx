@@ -10,9 +10,9 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "5th Industry — Smart Maintenance Management for Modern Teams",
+  title: "Maintenance by 5th Industry — Smart Maintenance Management for Modern Teams",
   description:
-    "Digitize your maintenance operations with 5th Industry. Track assets, manage work orders, schedule preventive maintenance, and keep your team in sync — all in one platform.",
+    "Digitize your maintenance operations with Maintenance by 5th Industry. Track assets, manage work orders, schedule preventive maintenance, and keep your team in sync — all in one platform.",
   keywords: [
     "CMMS",
     "maintenance management",

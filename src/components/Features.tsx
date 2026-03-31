@@ -73,7 +73,7 @@ export default function Features() {
             One platform for your entire maintenance operation
           </h2>
           <p className="mt-4 text-lg text-dark/60">
-            From reactive repairs to preventive schedules, 5th Industry gives
+            From reactive repairs to preventive schedules, Maintenance gives
             your team the tools to work smarter, not harder.
           </p>
         </div>

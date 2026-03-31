@@ -16,7 +16,7 @@ export default function Comparison() {
             The difference
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-dark sm:text-4xl">
-            Before and after 5th Industry
+            Before and after Maintenance
           </h2>
         </div>
 
@@ -24,8 +24,8 @@ export default function Comparison() {
           {/* Header */}
           <div className="grid grid-cols-3 bg-dark text-white text-sm font-semibold">
             <div className="px-5 py-3" />
-            <div className="px-5 py-3 text-center text-alert/90">Without 5i</div>
-            <div className="px-5 py-3 text-center text-primary-btn">With 5i</div>
+            <div className="px-5 py-3 text-center text-alert/90">Without Maintenance</div>
+            <div className="px-5 py-3 text-center text-primary-btn">With Maintenance</div>
           </div>
 
           {/* Rows */}

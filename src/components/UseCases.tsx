@@ -45,7 +45,7 @@ export default function UseCases() {
           </h2>
           <p className="mt-4 text-lg text-dark/60">
             Whether you run a 5-person workshop or a multi-site operation,
-            5th Industry adapts to your workflow.
+            Maintenance adapts to your workflow.
           </p>
         </div>
 

@@ -6,7 +6,7 @@
 const testimonials = [
   {
     quote:
-      "We replaced three separate tools with 5th Industry. Our maintenance team finally has one source of truth.",
+      "We replaced three separate tools with Maintenance. Our team finally has one source of truth.",
     author: "Thomas Wegner",
     role: "Maintenance Manager",
     company: "Hartmann Fertigung GmbH",
