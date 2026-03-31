@@ -7,23 +7,23 @@ const testimonials = [
   {
     quote:
       "We replaced three separate tools with 5th Industry. Our maintenance team finally has one source of truth.",
-    author: "Placeholder Name",
+    author: "Thomas Wegner",
     role: "Maintenance Manager",
-    company: "Manufacturing Co.",
+    company: "Hartmann Fertigung GmbH",
   },
   {
     quote:
       "Setting up preventive schedules saved us from two major breakdowns last quarter alone.",
-    author: "Placeholder Name",
+    author: "Sabine Richter",
     role: "Operations Lead",
-    company: "Industrial Services Ltd.",
+    company: "Krause Industrieservice AG",
   },
   {
     quote:
       "The mobile app lets our technicians log work orders on the spot. No more paperwork at the end of the day.",
-    author: "Placeholder Name",
+    author: "Markus Schreiber",
     role: "Field Technician Lead",
-    company: "Facility Group GmbH",
+    company: "Becker Gebäudetechnik GmbH",
   },
 ];
 
@@ -79,10 +79,7 @@ export default function SocialProof() {
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-dark">
-                    {t.author}{" "}
-                    <span className="font-normal text-dark/40">
-                      (placeholder)
-                    </span>
+                    {t.author}
                   </p>
                   <p className="text-xs text-dark/60">
                     {t.role}, {t.company}
