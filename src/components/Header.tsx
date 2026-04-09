@@ -14,15 +14,43 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-light-border">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white font-bold text-lg">
-            5i
-          </span>
-          <span className="text-lg font-semibold text-dark">
-            5th&nbsp;Industry
-          </span>
-        </Link>
+        {/* Logo + Language toggle */}
+        <div className="flex items-center gap-4">
+          <Link href="/" className="flex items-center gap-2">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white font-bold text-lg">
+              5i
+            </span>
+            <span className="text-lg font-semibold text-dark">
+              5th&nbsp;Industry
+            </span>
+          </Link>
+          <div className="hidden md:flex rounded-full bg-light-bg p-0.5" role="radiogroup" aria-label="Language">
+            <button
+              onClick={() => setLocale("en")}
+              className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
+                locale === "en"
+                  ? "bg-white text-dark shadow-sm"
+                  : "text-dark/40 hover:text-dark/60"
+              }`}
+              aria-checked={locale === "en"}
+              role="radio"
+            >
+              EN
+            </button>
+            <button
+              onClick={() => setLocale("de")}
+              className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
+                locale === "de"
+                  ? "bg-white text-dark shadow-sm"
+                  : "text-dark/40 hover:text-dark/60"
+              }`}
+              aria-checked={locale === "de"}
+              role="radio"
+            >
+              DE
+            </button>
+          </div>
+        </div>
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-8 md:flex">
@@ -37,15 +65,8 @@ export default function Header() {
           </a>
         </nav>
 
-        {/* Desktop CTA + Language toggle */}
+        {/* Desktop CTA */}
         <div className="hidden items-center gap-3 md:flex">
-          <button
-            onClick={toggleLocale}
-            className="rounded-md border border-light-border px-2.5 py-1.5 text-xs font-semibold text-dark/70 hover:text-primary hover:border-primary/30 transition-colors"
-            aria-label="Switch language"
-          >
-            {locale === "en" ? "DE" : "EN"}
-          </button>
           <a
             href={APP_URL}
             className="text-sm font-medium text-dark/70 hover:text-primary transition-colors"
@@ -80,12 +101,32 @@ export default function Header() {
             <a href="#how-it-works" className="text-sm font-medium text-dark/70" onClick={() => setMenuOpen(false)}>{t.nav.howItWorks}</a>
             <a href="#pricing" className="text-sm font-medium text-dark/70" onClick={() => setMenuOpen(false)}>{t.nav.pricing}</a>
             <hr className="border-light-border" />
-            <button
-              onClick={toggleLocale}
-              className="self-start rounded-md border border-light-border px-3 py-1.5 text-sm font-semibold text-dark/70 hover:text-primary hover:border-primary/30 transition-colors"
-            >
-              {locale === "en" ? "Deutsch" : "English"}
-            </button>
+            <div className="self-start flex rounded-full bg-light-bg p-0.5" role="radiogroup" aria-label="Language">
+              <button
+                onClick={() => setLocale("en")}
+                className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-all ${
+                  locale === "en"
+                    ? "bg-white text-dark shadow-sm"
+                    : "text-dark/40 hover:text-dark/60"
+                }`}
+                aria-checked={locale === "en"}
+                role="radio"
+              >
+                EN
+              </button>
+              <button
+                onClick={() => setLocale("de")}
+                className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-all ${
+                  locale === "de"
+                    ? "bg-white text-dark shadow-sm"
+                    : "text-dark/40 hover:text-dark/60"
+                }`}
+                aria-checked={locale === "de"}
+                role="radio"
+              >
+                DE
+              </button>
+            </div>
             <a href={APP_URL} className="text-sm font-medium text-dark/70">{t.nav.signIn}</a>
             <a
               href={SIGNUP_URL}
