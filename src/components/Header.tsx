@@ -3,9 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { SIGNUP_URL, APP_URL } from "@/lib/constants";
+import { useTranslation, type Locale } from "@/lib/i18n";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { locale, t, setLocale } = useTranslation();
+
+  const toggleLocale = () => setLocale(locale === "en" ? "de" : "en");
 
   return (
     <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-light-border">
@@ -23,29 +27,36 @@ export default function Header() {
         {/* Desktop nav */}
         <nav className="hidden items-center gap-8 md:flex">
           <a href="#features" className="text-sm font-medium text-dark/70 hover:text-primary transition-colors">
-            Features
+            {t.nav.features}
           </a>
           <a href="#how-it-works" className="text-sm font-medium text-dark/70 hover:text-primary transition-colors">
-            How It Works
+            {t.nav.howItWorks}
           </a>
           <a href="#pricing" className="text-sm font-medium text-dark/70 hover:text-primary transition-colors">
-            Pricing
+            {t.nav.pricing}
           </a>
         </nav>
 
-        {/* Desktop CTA */}
+        {/* Desktop CTA + Language toggle */}
         <div className="hidden items-center gap-3 md:flex">
+          <button
+            onClick={toggleLocale}
+            className="rounded-md border border-light-border px-2.5 py-1.5 text-xs font-semibold text-dark/70 hover:text-primary hover:border-primary/30 transition-colors"
+            aria-label="Switch language"
+          >
+            {locale === "en" ? "DE" : "EN"}
+          </button>
           <a
             href={APP_URL}
             className="text-sm font-medium text-dark/70 hover:text-primary transition-colors"
           >
-            Sign In
+            {t.nav.signIn}
           </a>
           <a
             href={SIGNUP_URL}
             className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-primary-dark transition-colors"
           >
-            Start Free Trial
+            {t.nav.startFreeTrial}
           </a>
         </div>
 
@@ -65,16 +76,22 @@ export default function Header() {
       {menuOpen && (
         <nav className="border-t border-light-border bg-white px-6 pb-6 pt-4 md:hidden">
           <div className="flex flex-col gap-4">
-            <a href="#features" className="text-sm font-medium text-dark/70" onClick={() => setMenuOpen(false)}>Features</a>
-            <a href="#how-it-works" className="text-sm font-medium text-dark/70" onClick={() => setMenuOpen(false)}>How It Works</a>
-            <a href="#pricing" className="text-sm font-medium text-dark/70" onClick={() => setMenuOpen(false)}>Pricing</a>
+            <a href="#features" className="text-sm font-medium text-dark/70" onClick={() => setMenuOpen(false)}>{t.nav.features}</a>
+            <a href="#how-it-works" className="text-sm font-medium text-dark/70" onClick={() => setMenuOpen(false)}>{t.nav.howItWorks}</a>
+            <a href="#pricing" className="text-sm font-medium text-dark/70" onClick={() => setMenuOpen(false)}>{t.nav.pricing}</a>
             <hr className="border-light-border" />
-            <a href={APP_URL} className="text-sm font-medium text-dark/70">Sign In</a>
+            <button
+              onClick={toggleLocale}
+              className="self-start rounded-md border border-light-border px-3 py-1.5 text-sm font-semibold text-dark/70 hover:text-primary hover:border-primary/30 transition-colors"
+            >
+              {locale === "en" ? "Deutsch" : "English"}
+            </button>
+            <a href={APP_URL} className="text-sm font-medium text-dark/70">{t.nav.signIn}</a>
             <a
               href={SIGNUP_URL}
               className="rounded-lg bg-primary px-5 py-2.5 text-center text-sm font-semibold text-white"
             >
-              Start Free Trial
+              {t.nav.startFreeTrial}
             </a>
           </div>
         </nav>

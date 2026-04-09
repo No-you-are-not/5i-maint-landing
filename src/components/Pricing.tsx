@@ -1,72 +1,42 @@
-import { SIGNUP_URL } from "@/lib/constants";
+"use client";
 
-const plans = [
-  {
-    name: "5i Starter",
-    price: "$29",
-    period: "/month",
-    description: "For small teams getting started with digital maintenance.",
-    features: [
-      "Up to 10 users",
-      "3 teams",
-      "All core features",
-      "Work orders & asset tracking",
-      "Preventive maintenance scheduler",
-      "Standard support",
-    ],
-    cta: "Start Free Trial",
-    highlighted: false,
-  },
-  {
-    name: "5i Professional",
-    price: "$99",
-    period: "/month",
-    description:
-      "For growing operations that need more capacity and deeper insights.",
-    features: [
-      "Up to 50 users",
-      "10 teams",
-      "All core features",
-      "Work orders & asset tracking",
-      "Preventive maintenance scheduler",
-      "Advanced reports & analytics",
-      "Priority support",
-    ],
-    cta: "Start Free Trial",
-    highlighted: true,
-  },
-];
+import { SIGNUP_URL } from "@/lib/constants";
+import { useTranslation } from "@/lib/i18n";
 
 export default function Pricing() {
+  const { t } = useTranslation();
+
+  const plans = t.pricing.plans;
+  const highlighted = [false, true];
+
   return (
     <section id="pricing" className="bg-light-bg/50 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">
-            Simple pricing
+            {t.pricing.label}
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-dark sm:text-4xl">
-            Choose the plan that fits your team
+            {t.pricing.heading}
           </h2>
           <p className="mt-4 text-lg text-dark/60">
-            Start with a 14-day free trial. No credit card required. Cancel
-            anytime.
+            {t.pricing.subheading}
           </p>
         </div>
 
         <div className="mx-auto mt-16 grid max-w-4xl gap-8 lg:grid-cols-2">
-          {plans.map((plan) => (
+          {plans.map((plan, i) => (
             <div
-              key={plan.name}
+              key={i}
               className={`relative rounded-2xl p-8 ${
-                plan.highlighted
+                highlighted[i]
                   ? "border-2 border-primary bg-white shadow-xl shadow-primary/10"
                   : "border border-light-border bg-white shadow-sm"
               }`}
             >
-              {plan.highlighted && (
+              {highlighted[i] && (
                 <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-xs font-semibold text-white">
-                  Recommended
+                  {t.pricing.recommended}
                 </span>
               )}
 
@@ -81,8 +51,8 @@ export default function Pricing() {
               </div>
 
               <ul className="mt-8 space-y-3">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3 text-sm text-dark/80">
+                {plan.features.map((feature, j) => (
+                  <li key={j} className="flex items-start gap-3 text-sm text-dark/80">
                     <svg
                       className="mt-0.5 h-5 w-5 shrink-0 text-primary"
                       fill="none"
@@ -100,7 +70,7 @@ export default function Pricing() {
               <a
                 href={SIGNUP_URL}
                 className={`mt-8 block w-full rounded-lg py-3 text-center text-sm font-semibold transition-colors ${
-                  plan.highlighted
+                  highlighted[i]
                     ? "bg-primary text-white hover:bg-primary-dark"
                     : "border border-primary text-primary hover:bg-primary hover:text-white"
                 }`}

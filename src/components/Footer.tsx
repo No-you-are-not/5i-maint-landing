@@ -1,7 +1,11 @@
+"use client";
+
 import { CONTACT_EMAIL } from "@/lib/constants";
+import { useTranslation } from "@/lib/i18n";
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const { t } = useTranslation();
 
   return (
     <footer className="border-t border-light-border bg-white">
@@ -19,16 +23,16 @@ export default function Footer() {
         {/* Links */}
         <nav className="flex flex-wrap items-center justify-center gap-6 text-sm text-dark/60">
           <a href="#" className="hover:text-primary transition-colors">
-            Privacy Policy
+            {t.footer.privacyPolicy}
           </a>
           <a href="#" className="hover:text-primary transition-colors">
-            Terms of Service
+            {t.footer.termsOfService}
           </a>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className="hover:text-primary transition-colors"
           >
-            Contact
+            {t.footer.contact}
           </a>
         </nav>
 

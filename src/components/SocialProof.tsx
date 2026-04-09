@@ -1,53 +1,30 @@
-{/*
-  PLACEHOLDER: Replace these with real testimonials and company logos
-  once they are available. The structure is ready for real content.
-*/}
+"use client";
 
-const testimonials = [
-  {
-    quote:
-      "We replaced three separate tools with Maintenance. Our team finally has one source of truth.",
-    author: "Thomas Wegner",
-    role: "Maintenance Manager",
-    company: "Hartmann Fertigung GmbH",
-  },
-  {
-    quote:
-      "Setting up preventive schedules saved us from two major breakdowns last quarter alone.",
-    author: "Sabine Richter",
-    role: "Operations Lead",
-    company: "Krause Industrieservice AG",
-  },
-  {
-    quote:
-      "The mobile app lets our technicians log work orders on the spot. No more paperwork at the end of the day.",
-    author: "Markus Schreiber",
-    role: "Field Technician Lead",
-    company: "Becker Gebäudetechnik GmbH",
-  },
-];
+import { useTranslation } from "@/lib/i18n";
 
 export default function SocialProof() {
+  const { t } = useTranslation();
+
   return (
     <section className="bg-white py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">
-            Trusted by teams
+            {t.socialProof.label}
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-dark sm:text-4xl">
-            What our customers say
+            {t.socialProof.heading}
           </h2>
         </div>
 
         {/* Testimonial cards */}
         <div className="mt-16 grid gap-8 sm:grid-cols-3">
-          {testimonials.map((t, i) => (
+          {t.socialProof.testimonials.map((item, i) => (
             <div
               key={i}
               className="rounded-xl border border-light-border bg-light-bg/30 p-8"
             >
-              {/* Star rating placeholder */}
+              {/* Star rating */}
               <div className="mb-4 flex gap-1 text-yellow">
                 {Array.from({ length: 5 }).map((_, j) => (
                   <svg key={j} className="h-4 w-4 fill-current" viewBox="0 0 20 20">
@@ -57,20 +34,20 @@ export default function SocialProof() {
               </div>
 
               <blockquote className="text-sm leading-relaxed text-dark/80">
-                &ldquo;{t.quote}&rdquo;
+                &ldquo;{item.quote}&rdquo;
               </blockquote>
 
               <div className="mt-6 flex items-center gap-3">
                 {/* Avatar placeholder */}
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                  {t.author.split(" ").map((n) => n[0]).join("")}
+                  {item.author.split(" ").map((n) => n[0]).join("")}
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-dark">
-                    {t.author}
+                    {item.author}
                   </p>
                   <p className="text-xs text-dark/60">
-                    {t.role}, {t.company}
+                    {item.role}, {item.company}
                   </p>
                 </div>
               </div>
