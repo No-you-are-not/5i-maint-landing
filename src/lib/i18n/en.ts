@@ -290,6 +290,7 @@ export const en = {
     privacyPolicy: "Privacy Policy",
     termsOfService: "Terms of Service",
     contact: "Contact",
+    impressum: "Legal Notice",
   },
 };
 

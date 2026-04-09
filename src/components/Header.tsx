@@ -50,13 +50,13 @@ export default function Header() {
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-8 md:flex">
-          <a href="#features" className="text-sm font-medium text-dark/70 hover:text-primary transition-colors">
+          <a href="/#features" className="text-sm font-medium text-dark/70 hover:text-primary transition-colors">
             {t.nav.features}
           </a>
-          <a href="#how-it-works" className="text-sm font-medium text-dark/70 hover:text-primary transition-colors">
+          <a href="/#how-it-works" className="text-sm font-medium text-dark/70 hover:text-primary transition-colors">
             {t.nav.howItWorks}
           </a>
-          <a href="#pricing" className="text-sm font-medium text-dark/70 hover:text-primary transition-colors">
+          <a href="/#pricing" className="text-sm font-medium text-dark/70 hover:text-primary transition-colors">
             {t.nav.pricing}
           </a>
         </nav>
@@ -93,9 +93,9 @@ export default function Header() {
       {menuOpen && (
         <nav className="border-t border-light-border bg-white px-6 pb-6 pt-4 md:hidden">
           <div className="flex flex-col gap-4">
-            <a href="#features" className="text-sm font-medium text-dark/70" onClick={() => setMenuOpen(false)}>{t.nav.features}</a>
-            <a href="#how-it-works" className="text-sm font-medium text-dark/70" onClick={() => setMenuOpen(false)}>{t.nav.howItWorks}</a>
-            <a href="#pricing" className="text-sm font-medium text-dark/70" onClick={() => setMenuOpen(false)}>{t.nav.pricing}</a>
+            <a href="/#features" className="text-sm font-medium text-dark/70" onClick={() => setMenuOpen(false)}>{t.nav.features}</a>
+            <a href="/#how-it-works" className="text-sm font-medium text-dark/70" onClick={() => setMenuOpen(false)}>{t.nav.howItWorks}</a>
+            <a href="/#pricing" className="text-sm font-medium text-dark/70" onClick={() => setMenuOpen(false)}>{t.nav.pricing}</a>
             <hr className="border-light-border" />
             <div className="self-start flex rounded-full bg-light-bg p-0.5" role="radiogroup" aria-label="Language">
               <button

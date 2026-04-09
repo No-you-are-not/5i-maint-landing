@@ -292,5 +292,6 @@ export const de: Dictionary = {
     privacyPolicy: "Datenschutz",
     termsOfService: "Nutzungsbedingungen",
     contact: "Kontakt",
+    impressum: "Impressum",
   },
 } as const;

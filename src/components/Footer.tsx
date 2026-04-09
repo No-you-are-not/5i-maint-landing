@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/constants";
 import { useTranslation } from "@/lib/i18n";
 import Logo from "./Logo";
@@ -18,18 +19,15 @@ export default function Footer() {
 
         {/* Links */}
         <nav className="flex flex-wrap items-center justify-center gap-6 text-sm text-dark/60">
-          <a href="#" className="hover:text-primary transition-colors">
-            {t.footer.privacyPolicy}
-          </a>
-          <a href="#" className="hover:text-primary transition-colors">
-            {t.footer.termsOfService}
-          </a>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className="hover:text-primary transition-colors"
           >
             {t.footer.contact}
           </a>
+          <Link href="/impressum" className="hover:text-primary transition-colors">
+            {t.footer.impressum}
+          </Link>
         </nav>
 
         {/* Copyright */}

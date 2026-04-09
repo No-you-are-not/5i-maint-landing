@@ -41,7 +41,7 @@ export default function Hero() {
               {t.hero.ctaPrimary}
             </a>
             <a
-              href="#how-it-works"
+              href="/#how-it-works"
               className="inline-flex items-center justify-center rounded-lg border border-white/15 px-8 py-3.5 text-base font-semibold text-white hover:bg-white/5 transition-colors"
             >
               {t.hero.ctaSecondary}
