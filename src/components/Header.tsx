@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { SIGNUP_URL, APP_URL } from "@/lib/constants";
 import { useTranslation, type Locale } from "@/lib/i18n";
+import Logo from "./Logo";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -16,13 +17,8 @@ export default function Header() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         {/* Logo + Language toggle */}
         <div className="flex items-center gap-4">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white font-bold text-lg">
-              5i
-            </span>
-            <span className="text-lg font-semibold text-dark">
-              5th&nbsp;Industry
-            </span>
+          <Link href="/" className="flex items-center">
+            <Logo size={36} />
           </Link>
           <div className="hidden md:flex rounded-full bg-light-bg p-0.5" role="radiogroup" aria-label="Language">
             <button

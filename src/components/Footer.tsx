@@ -2,6 +2,7 @@
 
 import { CONTACT_EMAIL } from "@/lib/constants";
 import { useTranslation } from "@/lib/i18n";
+import Logo from "./Logo";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -11,13 +12,8 @@ export default function Footer() {
     <footer className="border-t border-light-border bg-white">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 py-10 sm:flex-row">
         {/* Brand */}
-        <div className="flex items-center gap-2">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-sm font-bold text-white">
-            5i
-          </span>
-          <span className="text-sm font-semibold text-dark">
-            5th&nbsp;Industry
-          </span>
+        <div className="flex items-center">
+          <Logo size={32} />
         </div>
 
         {/* Links */}
