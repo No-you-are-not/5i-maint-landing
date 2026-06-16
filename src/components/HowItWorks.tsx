@@ -2,60 +2,61 @@
 
 import { useTranslation } from "@/lib/i18n";
 
-const stepNumbers = ["01", "02", "03"];
-
-const icons = [
-  <svg key="0" xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
-  </svg>,
-  <svg key="1" xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-  </svg>,
-  <svg key="2" xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-  </svg>,
-];
-
 export default function HowItWorks() {
   const { t } = useTranslation();
-
   return (
-    <section id="how-it-works" className="bg-white py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wide text-primary">
-            {t.howItWorks.label}
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-dark sm:text-4xl">
-            {t.howItWorks.heading}
-          </h2>
-          <p className="mt-4 text-lg text-dark/60">
-            {t.howItWorks.subheading}
-          </p>
-        </div>
-
-        <div className="relative mt-16 grid gap-12 lg:grid-cols-3 lg:gap-8">
-          {/* Connector line (desktop) */}
-          <div className="pointer-events-none absolute top-[64px] left-[16.67%] right-[16.67%] hidden h-0.5 bg-gradient-to-r from-primary/20 via-primary to-primary/20 lg:block" />
-
-          {t.howItWorks.steps.map((step, i) => (
-            <div key={i} className="relative z-10 text-center">
-              <div className="relative mx-auto mb-6 flex h-32 w-32 items-center justify-center">
-                <div className="absolute inset-0 rounded-full bg-white border border-primary/15 shadow-sm" />
-                <div className="relative flex flex-col items-center gap-1">
-                  <span className="text-xs font-bold uppercase tracking-widest text-primary">
-                    {t.howItWorks.stepLabel} {stepNumbers[i]}
-                  </span>
-                  <div className="text-primary">{icons[i]}</div>
-                </div>
-              </div>
-              <h3 className="text-xl font-semibold text-dark">{step.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-dark/60">
-                {step.description}
-              </p>
+    <section style={{ width: "min(1180px, 94vw)", margin: "120px auto 0" }}>
+      <div style={{ textAlign: "center", maxWidth: "60ch", margin: "0 auto" }}>
+        <p style={{ fontSize: "0.78rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.14em", color: "#5b6178", margin: 0 }}>
+          {t.howItWorks.eyebrow}
+        </p>
+        <h2 style={{ margin: "12px 0 0", fontSize: "clamp(1.8rem, 3.6vw, 2.7rem)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.1, color: "#0F172A" }}>
+          {t.howItWorks.heading}
+        </h2>
+        <p style={{ margin: "16px auto 0", maxWidth: "54ch", fontSize: "1.08rem", lineHeight: 1.55, color: "#475569" }}>
+          {t.howItWorks.subheading}
+        </p>
+      </div>
+      <div
+        className="mt-10 grid gap-[18px]"
+        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}
+      >
+        {t.howItWorks.steps.map((step) => (
+          <div
+            key={step.number}
+            style={{
+              padding: 30,
+              borderRadius: 20,
+              background: "rgba(255,255,255,0.58)",
+              backdropFilter: "blur(22px) saturate(165%)",
+              WebkitBackdropFilter: "blur(22px) saturate(165%)",
+              border: "1px solid rgba(255,255,255,0.75)",
+              boxShadow: "0 10px 34px -16px rgba(46,38,120,0.3), inset 0 1px 0 rgba(255,255,255,0.85)",
+            }}
+          >
+            <div
+              className="font-mono"
+              style={{
+                fontSize: "2.2rem",
+                fontWeight: 700,
+                background: "linear-gradient(120deg,#3461D6,#7C3AED 70%)",
+                WebkitBackgroundClip: "text",
+                backgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                color: "transparent",
+                lineHeight: 1,
+              }}
+            >
+              {step.number}
             </div>
-          ))}
-        </div>
+            <h3 style={{ margin: "14px 0 0", fontSize: "1.2rem", fontWeight: 600, color: "#0F172A" }}>
+              {step.title}
+            </h3>
+            <p style={{ margin: "8px 0 0", fontSize: "0.98rem", lineHeight: 1.5, color: "#5b6178" }}>
+              {step.description}
+            </p>
+          </div>
+        ))}
       </div>
     </section>
   );

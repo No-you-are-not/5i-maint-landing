@@ -1,52 +1,89 @@
 "use client";
 
+import { Building2, Factory, Map, type LucideIcon } from "lucide-react";
 import { useTranslation } from "@/lib/i18n";
 
-const icons = [
-  <svg key="0" xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-  </svg>,
-  <svg key="1" xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-  </svg>,
-  <svg key="2" xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-  </svg>,
+const ICONS: LucideIcon[] = [Factory, Building2, Map];
+const ICON_GRADIENTS = [
+  "linear-gradient(135deg,#3461D6,#5B4BE0)",
+  "linear-gradient(135deg,#5B4BE0,#8B5CF6)",
+  "linear-gradient(135deg,#3461D6,#8B5CF6)",
+];
+const TAG_STYLES: Array<{ bg: string; color: string }> = [
+  { bg: "rgba(52,97,214,0.08)", color: "#214399" },
+  { bg: "rgba(91,75,224,0.09)", color: "#5B21B6" },
+  { bg: "rgba(52,97,214,0.08)", color: "#214399" },
 ];
 
 export default function UseCases() {
   const { t } = useTranslation();
-
   return (
-    <section className="bg-light-bg/50 py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wide text-primary">
-            {t.useCases.label}
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-dark sm:text-4xl">
-            {t.useCases.heading}
-          </h2>
-          <p className="mt-4 text-lg text-dark/60">
-            {t.useCases.subheading}
-          </p>
-        </div>
-
-        <div className="mt-16 grid gap-8 sm:grid-cols-3">
-          {t.useCases.items.map((uc, i) => (
+    <section style={{ width: "min(1180px, 94vw)", margin: "120px auto 0" }}>
+      <div style={{ textAlign: "center", maxWidth: "60ch", margin: "0 auto" }}>
+        <p style={{ fontSize: "0.78rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.14em", color: "#5b6178", margin: 0 }}>
+          {t.useCases.eyebrow}
+        </p>
+        <h2 style={{ margin: "12px 0 0", fontSize: "clamp(1.8rem, 3.6vw, 2.7rem)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.1, color: "#0F172A" }}>
+          {t.useCases.heading}
+        </h2>
+      </div>
+      <div className="mt-10 flex flex-wrap gap-5">
+        {t.useCases.items.map((c, i) => {
+          const Icon = ICONS[i] ?? Factory;
+          const tagStyle = TAG_STYLES[i] ?? TAG_STYLES[0];
+          return (
             <div
-              key={i}
-              className="relative overflow-hidden rounded-2xl bg-white p-8 shadow-sm border border-light-border"
+              key={c.title}
+              className="flex-1 min-w-[290px] basis-[340px]"
+              style={{
+                padding: 32,
+                borderRadius: 22,
+                background: "rgba(255,255,255,0.6)",
+                backdropFilter: "blur(22px) saturate(165%)",
+                WebkitBackdropFilter: "blur(22px) saturate(165%)",
+                border: "1px solid rgba(255,255,255,0.75)",
+                boxShadow: "0 14px 40px -18px rgba(46,38,120,0.34), inset 0 1px 0 rgba(255,255,255,0.85)",
+              }}
             >
-              <div className="mb-5 text-primary">{icons[i]}</div>
-              <h3 className="text-lg font-semibold text-dark">{uc.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-dark/60">
-                {uc.description}
+              <span
+                style={{
+                  display: "grid",
+                  placeItems: "center",
+                  width: 50,
+                  height: 50,
+                  borderRadius: 14,
+                  background: ICON_GRADIENTS[i] ?? ICON_GRADIENTS[0],
+                  color: "#fff",
+                }}
+              >
+                <Icon size={24} />
+              </span>
+              <h3 style={{ margin: "20px 0 0", fontSize: "1.4rem", fontWeight: 700, color: "#0F172A", letterSpacing: "-0.01em" }}>
+                {c.title}
+              </h3>
+              <p style={{ margin: "10px 0 0", fontSize: "1.02rem", lineHeight: 1.55, color: "#475569" }}>
+                {c.description}
               </p>
+              <div className="mt-[18px] flex flex-wrap gap-2">
+                {c.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    style={{
+                      padding: "6px 13px",
+                      borderRadius: 9999,
+                      background: tagStyle.bg,
+                      color: tagStyle.color,
+                      fontSize: "0.84rem",
+                      fontWeight: 500,
+                    }}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </section>
   );

@@ -1,35 +1,47 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import StatsBar from "@/components/StatsBar";
-import ProblemSection from "@/components/ProblemSection";
+import IndustryStrip from "@/components/IndustryStrip";
+import MaintenanceLoop from "@/components/MaintenanceLoop";
+import ShowcaseTriage from "@/components/ShowcaseTriage";
+import ShowcaseAI from "@/components/ShowcaseAI";
+import Reliability from "@/components/Reliability";
 import Features from "@/components/Features";
-import WhyUs from "@/components/WhyUs";
-import Comparison from "@/components/Comparison";
 import UseCases from "@/components/UseCases";
 import HowItWorks from "@/components/HowItWorks";
 import Pricing from "@/components/Pricing";
-import SocialProof from "@/components/SocialProof";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <>
+    <div style={{ position: "relative", zIndex: 1, overflowX: "hidden" }}>
+      {/* Animated gradient backdrop — fixed, behind everything */}
+      <div
+        className="neural-bg"
+        style={{ position: "fixed", inset: 0, zIndex: 0 }}
+        aria-hidden="true"
+      >
+        <i className="blob blob-1" />
+        <i className="blob blob-2" />
+        <i className="blob blob-3" />
+        <i className="blob blob-4" />
+      </div>
+
       <Header />
       <main>
         <Hero />
-        <StatsBar />
-        <ProblemSection />
+        <IndustryStrip />
+        <MaintenanceLoop />
+        <ShowcaseTriage />
+        <ShowcaseAI />
+        <Reliability />
         <Features />
-        <WhyUs />
-        <Comparison />
         <UseCases />
         <HowItWorks />
         <Pricing />
-        <SocialProof />
         <FinalCTA />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

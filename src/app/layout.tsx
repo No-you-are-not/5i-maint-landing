@@ -1,26 +1,32 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n";
 import "./globals.css";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Maintenance by 5th Industry — Smart Maintenance Management for Modern Teams",
+  title: "5thIndustry — Turn every breakdown into a closed loop",
   description:
-    "Digitize your maintenance operations with Maintenance by 5th Industry. Track assets, manage work orders, schedule preventive maintenance, and keep your team in sync — all in one platform.",
+    "A CMMS for plants and facilities. Report → triage → repair → record → learn — one structured system around your assets, with an AI assistant that knows your machines.",
   keywords: [
     "CMMS",
     "maintenance management",
     "asset management",
     "work orders",
     "preventive maintenance",
-    "factory software",
+    "industrial software",
+    "facility management",
   ],
 };
 
@@ -30,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${poppins.variable} h-full antialiased`}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <I18nProvider>{children}</I18nProvider>
       </body>
