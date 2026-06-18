@@ -1,86 +1,166 @@
 "use client";
 
+import { Check, Gift, Sparkles, TrendingUp, Zap, type LucideIcon } from "lucide-react";
 import { SIGNUP_URL } from "@/lib/constants";
 import { useTranslation } from "@/lib/i18n";
 
+const KIND_ICONS: Record<string, LucideIcon> = {
+  check: Check,
+  sparkles: Sparkles,
+  trending: TrendingUp,
+  zap: Zap,
+};
+
+type FeatureItem = string | { kind: string; text: string };
+
 export default function Pricing() {
   const { t } = useTranslation();
-
-  const plans = t.pricing.plans;
-  const highlighted = [false, true];
-
   return (
-    <section id="pricing" className="bg-light-bg/50 py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wide text-primary">
-            {t.pricing.label}
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-dark sm:text-4xl">
-            {t.pricing.heading}
-          </h2>
-          <p className="mt-4 text-lg text-dark/60">
-            {t.pricing.subheading}
-          </p>
-        </div>
+    <section id="pricing" style={{ width: "min(1180px, 94vw)", margin: "120px auto 0" }}>
+      <div style={{ textAlign: "center", maxWidth: "60ch", margin: "0 auto" }}>
+        <p style={{ fontSize: "0.78rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.14em", color: "#5b6178", margin: 0 }}>
+          {t.pricing.eyebrow}
+        </p>
+        <h2 style={{ margin: "12px 0 0", fontSize: "clamp(1.8rem, 3.6vw, 2.7rem)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.1, color: "#0F172A" }}>
+          {t.pricing.heading}
+        </h2>
+        <p style={{ margin: "16px auto 0", maxWidth: "56ch", fontSize: "1.08rem", lineHeight: 1.55, color: "#475569" }}>
+          {t.pricing.subheading}
+        </p>
+      </div>
 
-        <div className="mx-auto mt-16 grid max-w-4xl gap-8 lg:grid-cols-2">
-          {plans.map((plan, i) => (
+      <div className="mt-6 flex justify-center">
+        <div
+          className="inline-flex items-center gap-3"
+          style={{
+            padding: "13px 22px",
+            borderRadius: 9999,
+            background: "rgba(16,185,129,0.1)",
+            border: "1px solid rgba(16,185,129,0.28)",
+          }}
+        >
+          <Gift size={20} color="#047857" />
+          <span style={{ fontSize: "0.98rem", color: "#065F46" }}>
+            <strong style={{ fontWeight: 600 }}>{t.pricing.freePill.bold}</strong> {t.pricing.freePill.rest}
+          </span>
+        </div>
+      </div>
+
+      <div
+        className="mt-[34px] grid gap-[18px] items-stretch"
+        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}
+      >
+        {t.pricing.plans.map((plan) => {
+          const isPopular = plan.variant === "popular";
+          return (
             <div
-              key={i}
-              className={`relative rounded-2xl p-8 ${
-                highlighted[i]
-                  ? "border-2 border-primary bg-white shadow-xl shadow-primary/10"
-                  : "border border-light-border bg-white shadow-sm"
-              }`}
+              key={plan.name}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                padding: 30,
+                borderRadius: 22,
+                background: isPopular ? "rgba(255,255,255,0.82)" : "rgba(255,255,255,0.6)",
+                backdropFilter: isPopular ? "blur(26px) saturate(170%)" : "blur(22px) saturate(165%)",
+                WebkitBackdropFilter: isPopular ? "blur(26px) saturate(170%)" : "blur(22px) saturate(165%)",
+                border: isPopular ? "1.5px solid rgba(124,58,237,0.32)" : "1px solid rgba(255,255,255,0.75)",
+                boxShadow: isPopular
+                  ? "0 24px 60px -20px rgba(124,58,237,0.42), inset 0 1px 0 rgba(255,255,255,0.9)"
+                  : "0 14px 40px -20px rgba(46,38,120,0.32), inset 0 1px 0 rgba(255,255,255,0.85)",
+                position: "relative",
+              }}
             >
-              {highlighted[i] && (
-                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-xs font-semibold text-white">
-                  {t.pricing.recommended}
+              {isPopular && (
+                <span
+                  style={{
+                    position: "absolute",
+                    top: -13,
+                    left: "50%",
+                    transform: "translateX(-50%)",
+                    padding: "6px 16px",
+                    borderRadius: 9999,
+                    fontSize: "0.74rem",
+                    fontWeight: 700,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.08em",
+                    color: "#fff",
+                    background: "linear-gradient(135deg,#5B4BE0,#8B5CF6)",
+                    boxShadow: "0 8px 20px -6px rgba(139,92,246,0.6)",
+                  }}
+                >
+                  {t.pricing.mostPopular}
                 </span>
               )}
-
-              <h3 className="text-lg font-semibold text-dark">{plan.name}</h3>
-              <p className="mt-1 text-sm text-dark/60">{plan.description}</p>
-
-              <div className="mt-6 flex items-baseline gap-1">
-                <span className="text-4xl font-extrabold text-dark">
+              <h3 style={{ margin: 0, fontSize: "1.25rem", fontWeight: 700, color: "#0F172A" }}>{plan.name}</h3>
+              <p style={{ margin: "6px 0 0", fontSize: "0.95rem", color: "#5b6178", lineHeight: 1.45 }}>{plan.tagline}</p>
+              <div style={{ marginTop: 18, display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
+                <span
+                  className="font-mono"
+                  style={{
+                    fontSize: "2.4rem",
+                    fontWeight: 700,
+                    lineHeight: 1,
+                    letterSpacing: "-0.02em",
+                    background: isPopular ? "var(--neural-grad)" : "linear-gradient(120deg,#3461D6,#7C3AED 70%)",
+                    WebkitBackgroundClip: "text",
+                    backgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    color: "transparent",
+                  }}
+                >
                   {plan.price}
                 </span>
-                <span className="text-sm text-dark/60">{plan.period}</span>
+                <span style={{ fontSize: "0.86rem", color: "#5b6178", fontWeight: 500 }}>
+                  {t.pricing.pricePeriod}
+                </span>
               </div>
-
-              <ul className="mt-8 space-y-3">
-                {plan.features.map((feature, j) => (
-                  <li key={j} className="flex items-start gap-3 text-sm text-dark/80">
-                    <svg
-                      className="mt-0.5 h-5 w-5 shrink-0 text-primary"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
+              <div style={{ margin: "20px 0 18px", height: 1, background: isPopular ? "rgba(124,58,237,0.16)" : "rgba(76,66,150,0.12)" }} />
+              <div className="flex flex-col gap-3" style={{ fontSize: "0.96rem", color: "#334155" }}>
+                {(plan.features as FeatureItem[]).map((f, fi) => {
+                  if (typeof f === "string") {
+                    return (
+                      <span key={fi} className="flex gap-2.5 items-start">
+                        <Check size={18} color={isPopular ? "#7C3AED" : "#3461D6"} style={{ flex: "none", marginTop: 2 }} />
+                        <span>{f}</span>
+                      </span>
+                    );
+                  }
+                  const Icon = KIND_ICONS[f.kind] ?? Check;
+                  return (
+                    <span key={fi} className="flex gap-2.5 items-start">
+                      <Icon size={18} color="#7C3AED" style={{ flex: "none", marginTop: 2 }} />
+                      <span>{f.text}</span>
+                    </span>
+                  );
+                })}
+              </div>
+              <div style={{ flex: 1 }} />
               <a
                 href={SIGNUP_URL}
-                className={`mt-8 block w-full rounded-lg py-3 text-center text-sm font-semibold transition-colors ${
-                  highlighted[i]
-                    ? "bg-primary text-white hover:bg-primary-dark"
-                    : "border border-primary text-primary hover:bg-primary hover:text-white"
-                }`}
+                className="hover:brightness-105 transition"
+                style={{
+                  marginTop: 24,
+                  display: "inline-flex",
+                  justifyContent: "center",
+                  padding: 13,
+                  borderRadius: 9999,
+                  fontWeight: 600,
+                  color: isPopular ? "#fff" : "#214399",
+                  background: isPopular ? "var(--neural-grad)" : "rgba(52,97,214,0.08)",
+                  border: isPopular ? "none" : "1px solid rgba(52,97,214,0.2)",
+                  boxShadow: isPopular ? "0 10px 26px -8px rgba(91,75,224,0.55)" : "none",
+                }}
               >
                 {plan.cta}
               </a>
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
+
+      <p style={{ margin: "22px auto 0", textAlign: "center", fontSize: "0.92rem", color: "#5b6178", maxWidth: "60ch" }}>
+        {t.pricing.note}
+      </p>
     </section>
   );
 }

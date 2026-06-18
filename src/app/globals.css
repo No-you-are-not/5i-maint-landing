@@ -1,23 +1,70 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   Color palette — "Neural Expressive" (mirrors the app's design system)
+   - Canvas is light gray with a slow blue→purple animated gradient behind.
+   - Primary CTAs use a blue→purple gradient pill.
+   - Purple is reserved for AI accents.
+   ========================================================================= */
 @theme inline {
-  --color-primary: #16ABA1;
-  --color-primary-light: #1acbbf;
-  --color-primary-dark: #128780;
-  --color-primary-btn: #52DBCE;
-  --color-dark: #211E26;
-  --color-dark-alt: #2A272F;
-  --color-dark-paper: #46404C;
-  --color-dark-btn: #322D3A;
-  --color-light-bg: #E8ECF2;
-  --color-light-border: #DBE0EB;
-  --color-text-muted: #9B95A1;
+  /* Brand */
+  --color-primary: #3461D6;          /* neural blue */
+  --color-primary-light: #5B4BE0;    /* neural indigo */
+  --color-primary-dark: #214399;     /* press */
+  --color-primary-btn: #8B5CF6;      /* neural purple — AI accent only */
+
+  /* Surfaces — "dark" tokens repurposed as the deep indigo Neural surface
+     so existing dark sections (Comparison header, FinalCTA, hero badge)
+     keep their structure but switch to the Neural palette. */
+  --color-dark: #0F1224;
+  --color-dark-alt: #181C3A;
+  --color-dark-paper: #232752;
+  --color-dark-btn: #2A2F5E;
+
+  /* Light surfaces */
+  --color-light-bg: #EDEFF5;         /* matches --bg-canvas in the app */
+  --color-light-border: #DDE1EE;
+  --color-text-muted: #9097A8;
+
+  /* Status / semantic */
   --color-alert: #F5325C;
-  --color-blue: #554DEF;
+  --color-blue: #3461D6;
   --color-orange: #FF7F00;
   --color-lime: #0EBF5A;
   --color-yellow: #EAB155;
-  --font-sans: var(--font-poppins);
+
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ----------------------------------------------------------------------------
+   Neural tokens — extra CSS vars not exposed as Tailwind utilities.
+   Reference these with var(--name) in component sx / inline styles.
+---------------------------------------------------------------------------- */
+:root {
+  --neural-blue:   #3461D6;
+  --neural-indigo: #5B4BE0;
+  --neural-violet: #7C3AED;
+  --neural-purple: #8B5CF6;
+
+  --neural-grad:        linear-gradient(135deg, #3461D6 0%, #5B4BE0 48%, #8B5CF6 100%);
+  --neural-grad-bright: linear-gradient(135deg, #4470E6 0%, #6D49E6 50%, #9D6BFF 100%);
+  --neural-grad-text:   linear-gradient(120deg, #3461D6, #7C3AED 70%);
+
+  --glass-bg:          rgba(255,255,255,0.62);
+  --glass-bg-strong:   rgba(255,255,255,0.78);
+  --glass-border:      rgba(255,255,255,0.75);
+  --glass-blur:        blur(22px) saturate(165%);
+  --glass-shadow:      0 10px 34px -12px rgba(46,38,120,0.30), 0 2px 8px -2px rgba(46,38,120,0.12);
+  --glass-shadow-lg:   0 22px 60px -18px rgba(46,38,120,0.38), 0 4px 14px -4px rgba(46,38,120,0.16);
+  --glass-highlight:   inset 0 1px 0 rgba(255,255,255,0.85);
+
+  --glow-brand:        0 8px 26px -6px rgba(91,75,224,0.50);
+  --glow-purple:       0 8px 26px -6px rgba(139,92,246,0.55);
+
+  --radius-card: 20px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
 }
 
 html {
@@ -25,7 +72,163 @@ html {
 }
 
 body {
-  font-family: var(--font-sans), system-ui, sans-serif;
-  color: #211E26;
-  background: #ffffff;
+  font-family: var(--font-sans), "Inter", system-ui, -apple-system, sans-serif;
+  color: #0F172A;
+  background: #EDEFF5;
+  font-feature-settings: "ss01", "cv11";
 }
+
+.font-mono {
+  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Extra keyframes used by hero + AI stickers */
+@keyframes ai-shimmer { 0% { background-position: -180% 0; } 100% { background-position: 180% 0; } }
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty { animation: none !important; }
+}
+
+/* ----------------------------------------------------------------------------
+   Animated gradient blob field — drop into any section as a backdrop.
+   Usage:
+     <div className="relative overflow-hidden">
+       <div className="neural-bg"><i className="blob blob-1"/>…</div>
+       <div className="relative">…content…</div>
+     </div>
+---------------------------------------------------------------------------- */
+.neural-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.neural-bg .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  will-change: transform, opacity;
+  display: block;
+}
+.neural-bg .blob-1 {
+  width: 48vw; height: 48vw; left: -10vw; top: -12vw;
+  background: radial-gradient(circle at 35% 35%, rgba(52,97,214,0.70), rgba(52,97,214,0) 70%);
+  animation: nb-drift-1 24s ease-in-out infinite, nb-pulse 9s ease-in-out infinite;
+}
+.neural-bg .blob-2 {
+  width: 52vw; height: 52vw; right: -14vw; top: 2vw;
+  background: radial-gradient(circle at 50% 50%, rgba(139,92,246,0.64), rgba(139,92,246,0) 70%);
+  animation: nb-drift-2 29s ease-in-out infinite, nb-pulse 12s ease-in-out infinite;
+}
+.neural-bg .blob-3 {
+  width: 42vw; height: 42vw; left: 16vw; bottom: -16vw;
+  background: radial-gradient(circle at 50% 50%, rgba(91,75,224,0.58), rgba(91,75,224,0) 70%);
+  animation: nb-drift-3 22s ease-in-out infinite, nb-pulse 8s ease-in-out infinite;
+}
+.neural-bg .blob-4 {
+  width: 30vw; height: 30vw; right: 14vw; bottom: 4vw;
+  background: radial-gradient(circle at 50% 50%, rgba(108,153,247,0.50), rgba(108,153,247,0) 70%);
+  animation: nb-drift-4 27s ease-in-out infinite, nb-pulse 10s ease-in-out infinite;
+}
+.neural-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, rgba(237,239,245,0) 0%, rgba(237,239,245,0.45) 100%);
+}
+
+/* Dark variant — for the FinalCTA / dark sections. Same blobs over deep indigo. */
+.neural-bg-dark {
+  background:
+    radial-gradient(circle at 80% 0%, rgba(139,92,246,0.35), transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(52,97,214,0.40), transparent 55%),
+    linear-gradient(135deg, #0F1224 0%, #181C3A 55%, #232752 100%);
+}
+
+@keyframes nb-drift-1 { 0%,100%{ transform: translate(0,0) scale(1); } 50%{ transform: translate(9vw,7vw) scale(1.16); } }
+@keyframes nb-drift-2 { 0%,100%{ transform: translate(0,0) scale(1); } 50%{ transform: translate(-8vw,9vw) scale(1.10); } }
+@keyframes nb-drift-3 { 0%,100%{ transform: translate(0,0) scale(1); } 50%{ transform: translate(7vw,-8vw) scale(1.14); } }
+@keyframes nb-drift-4 { 0%,100%{ transform: translate(0,0) scale(1); } 50%{ transform: translate(-7vw,-6vw) scale(1.20); } }
+@keyframes nb-pulse   { 0%,100%{ opacity: 0.34; } 50%{ opacity: 0.62; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .neural-bg .blob { animation: nb-pulse 1ms steps(1) 1 both !important; opacity: 0.42; }
+}
+
+/* ----------------------------------------------------------------------------
+   Utilities
+---------------------------------------------------------------------------- */
+.neural-gradient-text {
+  background: var(--neural-grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  display: inline-block;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+}
+.glass-card-strong {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--glass-shadow-lg), var(--glass-highlight);
+}
+
+.pill-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+  background: var(--neural-grad);
+  box-shadow: var(--glow-brand);
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+.pill-cta:hover { filter: brightness(1.06); box-shadow: 0 12px 32px -6px rgba(91,75,224,0.62); }
+.pill-cta:active { transform: translateY(1px); }
+
+.pill-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.22);
+  backdrop-filter: blur(8px);
+  transition: background 140ms ease;
+}
+.pill-cta-ghost:hover { background: rgba(255,255,255,0.14); }
+
+.pill-cta-ghost-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-dark);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  transition: transform 140ms ease, background 140ms ease;
+}
+.pill-cta-ghost-light:hover { background: rgba(255,255,255,0.9); transform: translateY(-1px); }
