@@ -93,6 +93,27 @@ export default function Pricing() {
               )}
               <h3 style={{ margin: 0, fontSize: "1.25rem", fontWeight: 700, color: "#0F172A" }}>{plan.name}</h3>
               <p style={{ margin: "6px 0 0", fontSize: "0.95rem", color: "#5b6178", lineHeight: 1.45 }}>{plan.tagline}</p>
+              <div style={{ marginTop: 18, display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
+                <span
+                  className="font-mono"
+                  style={{
+                    fontSize: "2.4rem",
+                    fontWeight: 700,
+                    lineHeight: 1,
+                    letterSpacing: "-0.02em",
+                    background: isPopular ? "var(--neural-grad)" : "linear-gradient(120deg,#3461D6,#7C3AED 70%)",
+                    WebkitBackgroundClip: "text",
+                    backgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    color: "transparent",
+                  }}
+                >
+                  {plan.price}
+                </span>
+                <span style={{ fontSize: "0.86rem", color: "#5b6178", fontWeight: 500 }}>
+                  {t.pricing.pricePeriod}
+                </span>
+              </div>
               <div style={{ margin: "20px 0 18px", height: 1, background: isPopular ? "rgba(124,58,237,0.16)" : "rgba(76,66,150,0.12)" }} />
               <div className="flex flex-col gap-3" style={{ fontSize: "0.96rem", color: "#334155" }}>
                 {(plan.features as FeatureItem[]).map((f, fi) => {

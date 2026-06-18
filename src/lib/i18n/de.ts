@@ -112,7 +112,7 @@ export const de: Dictionary = {
     insight: {
       label: "KI-Assistent",
       message:
-        "Pumpe P-12 hat in den letzten 90 Tagen 3 ähnliche Tickets — vermutlich dieselbe Ursache an der Hauptdichtung.",
+        "T-2847 hat in den letzten 90 Tagen 3 ähnliche Tickets — vermutlich dieselbe Ursache an der Hauptdichtung.",
     },
   },
 
@@ -224,10 +224,12 @@ export const de: Dictionary = {
       rest: "Beliebig viele Bediener, die Tickets aufgeben und verfolgen — 0 €.",
     },
     mostPopular: "Beliebt",
+    pricePeriod: "/ Platz / Monat",
     note: "14 Tage kostenlos auf vollem Advanced — jeder Sitz, kein KI-Limit. Jederzeit mit einmaligen KI-Credit-Paketen aufstocken.",
     plans: [
       {
         name: "Basic",
+        price: "30 €",
         tagline: "Das Kern-CMMS für Teams, die Tabellen hinter sich lassen.",
         features: [
           "Tickets, Kanban- & Listenansicht",
@@ -240,6 +242,7 @@ export const de: Dictionary = {
       },
       {
         name: "Standard",
+        price: "40 €",
         tagline: "Alles aus Basic plus der KI-Assistent.",
         features: [
           { kind: "check", text: "Alles aus Basic" },
@@ -252,6 +255,7 @@ export const de: Dictionary = {
       },
       {
         name: "Advanced",
+        price: "50 €",
         tagline: "Für Teams auf dem Weg zur vorausschauenden Wartung.",
         features: [
           { kind: "check", text: "Alles aus Standard" },

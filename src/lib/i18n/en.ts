@@ -110,7 +110,7 @@ export const en = {
     insight: {
       label: "AI assistant",
       message:
-        "Pump P-12 has 3 similar tickets in the past 90 days — likely the same root cause on the main seal.",
+        "T-2847 has 3 similar tickets in the past 90 days — likely the same root cause on the main seal.",
     },
   },
 
@@ -222,10 +222,12 @@ export const en = {
       rest: "Unlimited operators raising and following tickets — €0.",
     },
     mostPopular: "Most popular",
+    pricePeriod: "/ seat / month",
     note: "14-day free trial on full Advanced — every seat, no AI caps. Top up anytime with one-time AI credit add-ons.",
     plans: [
       {
         name: "Basic",
+        price: "€30",
         tagline: "The core CMMS for teams getting off spreadsheets.",
         features: [
           "Tickets, kanban & list views",
@@ -238,6 +240,7 @@ export const en = {
       },
       {
         name: "Standard",
+        price: "€40",
         tagline: "Everything in Basic, plus the AI assistant.",
         features: [
           { kind: "check", text: "Everything in Basic" },
@@ -250,6 +253,7 @@ export const en = {
       },
       {
         name: "Advanced",
+        price: "€50",
         tagline: "For teams pushing toward predictive maintenance.",
         features: [
           { kind: "check", text: "Everything in Standard" },
